@@ -1,0 +1,129 @@
+@import '~antd/dist/antd.css';
+
+.menu {
+  padding: 0 20px;
+  border-bottom: solid 1px #e8e8e8;
+  overflow: visible; /* 검색창이 넘쳐서 보여야 하므로 auto에서 visible로 변경 */
+  box-shadow: 0 0 30px #f3f1f1;
+  background-color: white;
+  height: 64px; /* 높이 고정 */
+}
+
+.menu__logo {
+  width: 150px;
+  float: left;
+}
+
+.menu__logo a {
+  display: inline-block;
+  font-size: 20px;
+  padding: 19px 20px;
+  color: black !important;
+}
+
+/* 메뉴 컨테이너 정렬 */
+.menu__container .menu_left {
+  float: left;
+}
+
+/* 오른쪽 그룹 (돋보기 + 로그인/로그아웃) */
+.menu__container .menu_right {
+  float: right;
+  display: flex; /* 가로로 나열 */
+  align-items: center; /* 세로 중앙 정렬 */
+  height: 64px;
+}
+
+.menu__container .ant-menu-item {
+  padding: 0px 5px;
+}
+
+.menu__container .ant-menu-horizontal {
+  border-bottom: none;
+  line-height: 64px;
+}
+
+/* --- 검색바 스타일 (미디어 쿼리 밖으로 꺼냈습니다) --- */
+.search_bar_container {
+  position: absolute;
+  top: 64px; /* menu의 높이만큼 내려서 시작 */
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-bottom: 1px solid #e8e8e8;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  padding: 20px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+.search_bar_wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 50px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.search_input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #000;
+  font-size: 1.4rem;
+  padding: 10px 50px 10px 10px;
+  outline: none;
+  background: transparent;
+}
+
+.search_close_icon {
+  position: absolute;
+  right: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- 모바일 대응 --- */
+.menu__mobile-button {
+  float: right;
+  height: 32px;
+  padding: 6px;
+  margin-top: 16px;
+  display: none !important;
+  background: #3e91f7;
+}
+
+@media (max-width: 767px) {
+  .menu__mobile-button {
+    display: inline-block !important;
+  }
+
+  .menu_left,
+  .menu_right {
+    display: none; /* 모바일에서는 PC용 메뉴 숨김 */
+  }
+
+  .menu__logo a {
+    margin-left: -20px;
+    padding: 15px 20px;
+  }
+
+  .search_bar_wrapper {
+    padding: 0 20px;
+  }
+
+  .search_input {
+    font-size: 1.1rem;
+  }
+
+  .search_close_icon {
+    right: 30px;
+    font-size: 20px;
+  }
+}
